@@ -2,8 +2,9 @@
 /**
  * Plugin Name: Math Captcha
  * Description: Custom math captcha using image generation for protecting wp-login page.
- * Version: 1.3.0
+ * Version: 1.3.2
  * Author: N3oBlog
+ * Last updated: 12/26/2026
  */
 
 if (!defined('ABSPATH')) {
@@ -18,16 +19,10 @@ function math_captcha_init_session() {
 add_action('init', 'math_captcha_init_session');
 
 function generate_captcha_data() {
-    if (!session_id()) {
-        session_start();
-    }
-
-    if (empty($_SESSION['captcha_result'])) {
-        $num1 = rand(2, 9);
-        $num2 = rand(2, 9);
-        $_SESSION['captcha_result'] = $num1 * $num2;
-        $_SESSION['captcha_string'] = "$num1 x $num2 = ?";
-    }
+    $num1 = rand(2, 9);
+    $num2 = rand(2, 9);
+    $_SESSION['captcha_result'] = $num1 * $num2;
+    $_SESSION['captcha_string'] = "$num1 x $num2 = ?";
 }
 
 function math_captcha_render_image() {
@@ -42,7 +37,7 @@ function math_captcha_render_image() {
         
         $width = 180;
         $height = 50;
-        $image = imagecreaterealcolor($width, $height);
+        $image = imagecreatetruecolor($width, $height);
 
         $bg_color = imagecolorallocate($image, 17, 17, 17); 
         $text_color = imagecolorallocate($image, 0, 255, 0); 
@@ -67,7 +62,7 @@ function math_captcha_render_image() {
 
         imagestring($image, $font, $x, $y, $text, $text_color);
 
-        $final_image = imagecreaterealcolor($width, $height);
+        $final_image = imagecreatetruecolor($width, $height);
         imagefill($final_image, 0, 0, $bg_color);
         for ($X = 0; $X < $width; $X++) {
             for ($Y = 0; $Y < $height; $Y++) {
